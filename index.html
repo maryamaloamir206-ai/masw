@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="html-tag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منقية - Manqiyah</title>
+    <style>
+        :root {
+            --primary-purple: #8e44ad;
+            --dark-purple: #4a148c;
+            --light-purple: #b388ff;
+            --black-bg: #0b0b0b;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: var(--black-bg);
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            color: #fff;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* تثبيت الهيدر */
+        .header {
+            position: relative;
+            height: 100px;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+
+        /* تثبيت اللغة يمين دائماً */
+        .lang-section {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 80px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .globe-icon { font-size: 26px; color: #5dade2; margin-bottom: 2px; }
+        .lang-text { font-size: 13px; color: #bbb; }
+
+        /* الاسم في المنتصف */
+        .brand-name {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%);
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--light-purple);
+            text-shadow: 0 0 15px rgba(142, 68, 173, 0.6);
+            white-space: nowrap;
+        }
+
+        /* الشعار يسار دائماً */
+        .logo-section {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 80px;
+            text-align: center;
+            cursor: pointer;
+        }
+        .logo-img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px var(--primary-purple));
+        }
+
+        /* الحقول */
+        .form-group {
+            margin-bottom: 25px;
+            text-align: start;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #fff;
+            font-size: 15px;
+        }
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #000;
+            border: 1px solid var(--dark-purple);
+            border-radius: 12px;
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+            text-align: center;
+            font-size: 16px;
+        }
+        input:focus { border-color: var(--primary-purple); box-shadow: 0 0 10px rgba(142, 68, 173, 0.2); }
+
+        /* الأزرار */
+        .btn-login {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #a569bd, #8e44ad);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-new-user {
+            background: none;
+            border: none;
+            color: #82dbf6;
+            margin-top: 25px;
+            cursor: pointer;
+            text-decoration: underline;
+            width: 100%;
+            display: block;
+            text-align: center;
+        }
+
+        #file-input { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div class="lang-section" onclick="toggleLanguage()">
+                <div class="globe-icon">🌐</div>
+                <div id="lang-text" class="lang-text">English</div>
+            </div>
+
+            <div class="brand-name" id="brand-title">منقية</div>
+
+            <div class="logo-section" onclick="document.getElementById('file-input').click()">
+                <img src="https://via.placeholder.com/80?text=Logo" id="logo-preview" class="logo-img" alt="Logo">
+                <input type="file" id="file-input" accept="image/*" onchange="loadLogo(event)">
+            </div>
+        </div>
+
+        <form>
+            <div class="form-group">
+                <label id="label-id">رقم الهوية</label>
+                <input type="text" id="input-id" placeholder="أدخل رقم الهوية" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+            </div>
+
+            <div class="form-group">
+                <label id="label-pass">كلمة المرور</label>
+                <input type="password" id="input-pass" placeholder="ادخل كلمة المرور" maxlength="10">
+            </div>
+
+            <button type="button" class="btn-login" id="btn-login-text" onclick="alert('Checking...')">تسجيل الدخول</button>
+            <button type="button" class="btn-new-user" id="btn-new-text">مستخدم جديد؟</button>
+        </form>
+    </div>
+
+    <script>
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            const html = document.getElementById('html-tag');
+            const langText = document.getElementById('lang-text');
+            const brandTitle = document.getElementById('brand-title');
+            const labelId = document.getElementById('label-id');
+            const inputId = document.getElementById('input-id');
+            const labelPass = document.getElementById('label-pass');
+            const inputPass = document.getElementById('input-pass');
+            const btnLogin = document.getElementById('btn-login-text');
+            const btnNew = document.getElementById('btn-new-text');
+
+            if (currentLang === 'ar') {
+                html.dir = 'ltr';
+                langText.innerText = 'العربية';
+                brandTitle.innerText = 'MANQIYAH';
+                labelId.innerText = 'ID Number';
+                inputId.placeholder = 'Enter ID Number';
+                labelPass.innerText = 'Password';
+                inputPass.placeholder = 'Enter Password'; // الإنجليزي كما هو
+                btnLogin.innerText = 'Login';
+                btnNew.innerText = 'New User?';
+                currentLang = 'en';
+            } else {
+                html.dir = 'rtl';
+                langText.innerText = 'English';
+                brandTitle.innerText = 'منقية';
+                labelId.innerText = 'رقم الهوية';
+                inputId.placeholder = 'أدخل رقم الهوية';
+                labelPass.innerText = 'كلمة المرور';
+                inputPass.placeholder = 'ادخل كلمة المرور'; // التعديل الجديد هنا
+                btnLogin.innerText = 'تسجيل الدخول';
+                btnNew.innerText = 'مستخدم جديد؟';
+                currentLang = 'ar';
+            }
+        }
+
+        function loadLogo(event) {
+            const image = document.getElementById('logo-preview');
+            image.src = URL.createObjectURL(event.target.files[0]);
+        }
+    </script>
+</body>
+</html>
